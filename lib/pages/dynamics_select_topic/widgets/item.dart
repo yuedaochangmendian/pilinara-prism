@@ -1,0 +1,54 @@
+import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/models_new/dynamic/dyn_topic_top/topic_item.dart';
+import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/compat.dart' as pc;
+
+class DynTopicItem extends StatelessWidget {
+  const DynTopicItem({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
+
+  final TopicItem item;
+  final ValueChanged<TopicItem> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return pc.PrismMaterial(
+      type: MaterialType.transparency,
+      child: pc.PrismListTile(
+        dense: true,
+        onTap: () => onTap(item),
+        title: Text.rich(
+          TextSpan(
+            children: [
+              const WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Padding(
+                  padding: EdgeInsets.only(right: 5),
+                  child: Icon(
+                    CustomIcons.topic_tag,
+                    size: 18,
+                  ),
+                ),
+              ),
+              TextSpan(
+                text: item.name,
+                style: const TextStyle(fontSize: 14),
+              ),
+            ],
+          ),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(left: 23),
+          child: Text(
+            '${NumUtils.numFormat(item.view)}浏览 · ${NumUtils.numFormat(item.discuss)}讨论',
+            style: TextStyle(color: Theme.of(context).colorScheme.outline),
+          ),
+        ),
+      ),
+    );
+  }
+}

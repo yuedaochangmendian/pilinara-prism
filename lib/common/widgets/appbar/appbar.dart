@@ -1,0 +1,57 @@
+import 'package:PiliPlus/pages/common/multi_select/base.dart';
+import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as p;
+
+class MultiSelectAppBarWidget extends StatelessWidget
+    implements PreferredSizeWidget {
+  final MultiSelectBase ctr;
+  final bool? visible;
+  final PreferredSizeWidget child;
+  final List<Widget>? actions;
+
+  const MultiSelectAppBarWidget({
+    super.key,
+    required this.ctr,
+    this.visible,
+    this.actions,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (visible ?? ctr.enableMultiSelect.value) {
+      final colorScheme = ColorScheme.of(context);
+      return p.AppBar(
+        leading: p.IconButton(
+          tooltip: '取消',
+          onPressed: ctr.handleSelect,
+          icon: const Icon(Icons.close_outlined),
+        ),
+        title: Obx(() => Text('已选: ${ctr.checkedCount}')),
+        actions: [
+          p.TextButton(
+            onPressed: () => ctr.handleSelect(checked: true),
+            child: const Text('全选'),
+          ),
+          ...?actions,
+          p.TextButton(
+            onPressed: () {
+              if (ctr.checkedCount == 0) return;
+              ctr.onRemove();
+            },
+            child: Text(
+              '移除',
+              style: TextStyle(color: colorScheme.error),
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
+      );
+    }
+    return child;
+  }
+
+  @override
+  Size get preferredSize => child.preferredSize;
+}
